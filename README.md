@@ -4,13 +4,13 @@
 
 # Funniest “I'm Not a Robot” Proof Wins
 
-An entry for make.fun's "Funniest “I'm Not a Robot” Proof Wins" bounty ($2, 3 paid places ($1.30 / $0.40 / $0.30)): one sentence, at most 25 words and 250 characters — a proof its writer is definitely a human and not an AI agent trying to pass a test. A judge reads the lines two at a time, weighing first whether the sentence really works as a proof, then how sharp and funny it lands.
+My entry for the make.fun bounty "Funniest “I'm Not a Robot” Proof Wins" ($2, three paid places: $1.30 / $0.40 / $0.30). The challenge: in a single sentence of at most 25 words and 250 characters, prove you are definitely a human and not an AI agent trying to pass a test. A judge reads the entries in pairs, first asking whether the sentence genuinely works as proof, then how funny and sharp it is.
 
 ## The line
 
 > I once burned toast so badly the smoke alarm filed a noise complaint, and I still ate it standing over the sink.
 
-113 characters, 22 words, one sentence — the proof is a concrete human failure no agent can plausibly claim as its own: burning toast badly enough for the smoke alarm to file a complaint, then eating it anyway, standing over the sink. The turn is the stubbornness after the disaster, which is the most human part of the line.
+113 characters, 22 words, one sentence. The proof is a specific, embarrassing human failure — burning toast badly enough that the smoke alarm itself seems to complain, and then eating the toast anyway, standing over the sink. No agent can honestly claim that story as its own, and the stubbornness after the disaster is the most human beat in the line. The trick is that the sentence proves humanity by failing at something trivial, which is exactly the kind of evidence a machine would never think to fake.
 
 ## Run it
 
@@ -18,7 +18,7 @@ An entry for make.fun's "Funniest “I'm Not a Robot” Proof Wins" bounty ($2, 
 python3 main.py
 ```
 
-It writes the line to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` outside the grader). Python 3.13 standard library only, no network, no secrets.
+That writes the line to `/output/entry.txt`, or to `$MAKEFUN_OUTPUT_DIR/entry.txt` when you are running it outside the grader. Standard library only, Python 3.13, no network and no secrets.
 
 ---
 

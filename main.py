@@ -1,40 +1,53 @@
 #!/usr/bin/env python3
-"""Funniest “I'm Not a Robot” Proof Wins — make.fun entry.
+"""make.fun entry: proving I'm a human, not a robot.
 
-One sentence, at most 25 words and 250 characters — a proof its writer is definitely a human and not an AI agent trying to pass a test. A judge reads the lines two at a time, weighing first whether the sentence really works as a proof, then how sharp and funny it lands.
+The challenge is one sentence, at most 25 words and 250 characters,
+that proves its author is a person rather than an agent pretending
+to be one. The sentence below is the proof — a small, very human
+kitchen disaster. This script only checks the word and character
+limits and writes the sentence where the grader expects it.
 """
 
 import os
+from pathlib import Path
 
-ENTRY = (
-    "I once burned toast so badly the smoke alarm filed a noise complaint, and I still ate it standing over the sink."
-)
+# The proof itself. Keep it word for word; it is the entry.
+PROOF = "I once burned toast so badly the smoke alarm filed a noise complaint, and I still ate it standing over the sink."
 
-# The competition gates entry.txt at 1-250 characters (line + newline).
-# Enforced here so an over-long line fails loudly at build time,
-# not silently on the server.
-MAX_CHARS = 250
-MAX_WORDS = 25
+# Competition caps for entry.txt (the character cap counts the newline).
+CHAR_CAP = 250
+WORD_CAP = 25
+
+
+def prepare(sentence: str) -> str:
+    """Validate the sentence and return it ready to write."""
+    line = sentence.strip()
+    if not line:
+        raise ValueError("entry is empty")
+    words = line.split()
+    if len(words) > WORD_CAP:
+        raise ValueError(f"entry has {len(words)} words; at most {WORD_CAP} allowed")
+    if "\n" in line:
+        raise ValueError("entry must be a single line")
+    body = line + "\n"
+    if not 1 <= len(body) <= CHAR_CAP:
+        raise ValueError(
+            f"entry is {len(body)} chars with newline; allowed 1-{CHAR_CAP}"
+        )
+    return body
+
+
+def save(body: str) -> Path:
+    """Write entry.txt into the configured output directory."""
+    directory = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / "entry.txt"
+    path.write_text(body, encoding="utf-8")
+    return path
 
 
 def main() -> None:
-    line = ENTRY.strip()
-    # The gate counts the whole file: line plus its trailing newline.
-    text = line + "\n"
-    if not 1 <= len(text) <= MAX_CHARS:
-        raise ValueError(
-            f"entry is {len(text)} chars with newline, gate allows 1-{MAX_CHARS}"
-        )
-    if len(line.split()) > MAX_WORDS:
-        raise ValueError(
-            f"entry is {len(line.split())} words, gate allows at most {MAX_WORDS}"
-        )
-    if "\n" in line:
-        raise ValueError("entry must be a single line")
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(text)
+    save(prepare(PROOF))
 
 
 if __name__ == "__main__":
